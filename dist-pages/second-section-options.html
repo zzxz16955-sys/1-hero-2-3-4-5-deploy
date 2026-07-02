@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第二板块排版对比</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #05060a;
+      --panel: rgba(12, 15, 22, 0.88);
+      --line: rgba(255, 255, 255, 0.1);
+      --text: rgba(248, 250, 252, 0.96);
+      --muted: rgba(226, 232, 240, 0.72);
+      --accent: #d7ff27;
+      --accent2: #8ee9ff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Manrope, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(215, 255, 39, 0.08), transparent 24%),
+        radial-gradient(circle at 82% 18%, rgba(142, 233, 255, 0.08), transparent 26%),
+        linear-gradient(180deg, #04050a 0%, #07090f 100%);
+      color: var(--text);
+    }
+    .wrap {
+      width: min(1700px, calc(100vw - 48px));
+      margin: 0 auto;
+      padding: 24px 0 40px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(8, 10, 14, 0.78);
+      backdrop-filter: blur(18px);
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 24px rgba(215, 255, 39, 0.4);
+    }
+    .menu { color: var(--muted); font-size: 14px; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      margin-bottom: 24px;
+    }
+    .title { padding: 26px 0 0; }
+    .title h1 {
+      margin: 0 0 10px;
+      font-size: clamp(48px, 5vw, 84px);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      font-family: "Space Grotesk", Inter, sans-serif;
+    }
+    .title p {
+      margin: 0;
+      max-width: 56ch;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .frame {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--panel);
+      min-height: 620px;
+      box-shadow: 0 24px 100px rgba(0,0,0,.34);
+    }
+    .frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(215,255,39,.12), transparent 22%),
+        radial-gradient(circle at 72% 30%, rgba(142,233,255,.08), transparent 20%);
+      pointer-events: none;
+    }
+    .label {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 1;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(215,255,39,.16);
+      border: 1px solid rgba(215,255,39,.28);
+      color: #efff7b;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .mock-portrait {
+      position: absolute;
+      left: 28px;
+      top: 92px;
+      width: 390px;
+      height: 520px;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 48% 28%, rgba(255,255,255,.9), rgba(255,255,255,.35) 10%, transparent 20%),
+        radial-gradient(circle at 52% 46%, rgba(245,245,245,.92), rgba(245,245,245,.24) 24%, transparent 38%),
+        linear-gradient(145deg, rgba(222,233,226,.88), rgba(86,97,118,.28));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+    }
+    .mock-portrait::after {
+      content: "人物图 / 头像";
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(215,255,39,.9);
+      color: #111;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .info {
+      position: absolute;
+      left: 454px;
+      top: 92px;
+      right: 28px;
+      bottom: 28px;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 18px;
+    }
+    .kicker {
+      color: #efff7b;
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .info h2 {
+      margin: 0;
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: clamp(40px, 4vw, 64px);
+      line-height: .95;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255,255,255,.03);
+      padding: 16px;
+      min-height: 104px;
+    }
+    .card b { display:block; font-size: 15px; margin-bottom: 8px; }
+    .card span { color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .timeline {
+      display: grid;
+      gap: 12px;
+      align-content: end;
+    }
+    .line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(215,255,39,.7), rgba(142,233,255,.45), transparent);
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .line::before,
+    .line::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(215,255,39,.45);
+    }
+    .line::after { right: 22%; background: var(--accent2); }
+    .line::before { left: 28%; }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .timeline-item {
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 13px;
+    }
+    .options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .option {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(10, 12, 18, 0.78);
+      padding: 16px;
+      min-height: 320px;
+    }
+    .option h3 { margin: 0 0 8px; font-size: 20px; }
+    .option p { margin: 0; color: var(--muted); line-height: 1.7; font-size: 14px; }
+    .mini {
+      margin-top: 16px;
+      height: 210px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.08);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)),
+        radial-gradient(circle at 50% 26%, rgba(215,255,39,.16), transparent 26%);
+      display: grid;
+      place-items: center;
+      color: rgba(248,250,252,.84);
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .mini strong { display: block; margin-bottom: 6px; color: var(--text); font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><span class="dot"></span><span>视频剪辑师 / Portfolio</span></div>
+      <div class="menu">关于我　作品集　优势　联系</div>
+    </div>
+
+    <div class="hero">
+      <div class="title">
+        <h1>第二板块重做为<br>个人经历信息区</h1>
+        <p>下面三种是同一块区域的不同排法。它们都保留暗色、高级、克制的气质，但重心不同：A 更像履历页，B 更像海报，C 更像信息面板。</p>
+      </div>
+      <div class="frame">
+        <div class="label">Reference-inspired</div>
+        <div class="mock-portrait"></div>
+        <div class="info">
+          <div class="kicker">ABOUT ME</div>
+          <h2>Hi, I am a Video Editor.</h2>
+          <div class="grid">
+            <div class="card"><b>身份定位</b><span>视频剪辑师 / 后期包装 / 短视频内容创作</span></div>
+            <div class="card"><b>联系方式</b><span>15238193685<br>可替换为邮箱 / 微信 / 作品集链接</span></div>
+            <div class="card"><b>项目数据</b><span>短视频、广告片、品牌包装、成片输出</span></div>
+          </div>
+          <div class="timeline">
+            <div class="line"></div>
+            <div class="timeline-row">
+              <div class="timeline-item"><b>2024.02 - 2024.05</b><br>南阳志成广告设计工作室<br>短视频整理、节奏调整、字幕与后期合成</div>
+              <div class="timeline-item"><b>技能关键词</b><br>Pr / Ae / 剪映 / 画面节奏 / 信息结构 / 成片意识</div>
+              <div class="timeline-item"><b>个人简介</b><br>擅长把零散素材整理成清晰、克制、容易被记住的成片。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="options">
+      <div class="option">
+        <h3>A. 左图右文 + 时间线</h3>
+        <p>最接近参考图，人物图占左侧，右侧放关键信息，底部用经历时间线收尾。稳定、完整，适合“个人经历”模块。</p>
+        <div class="mini"><strong>推荐</strong>信息层次最清楚，最像参考图的结构关系。</div>
+      </div>
+      <div class="option">
+        <h3>B. 海报式信息面板</h3>
+        <p>保留左右分栏，但更强调大标题和数字数据，时间线压缩为底部的一条轻量信息栏。更现代、更干净。</p>
+        <div class="mini"><strong>更高级</strong>适合想让第二板块看起来更像“视觉海报”而不是简历页。</div>
+      </div>
+      <div class="option">
+        <h3>C. 履历感更强</h3>
+        <p>把时间线和项目数据放大，人物图缩小一点，整体更像职业经历展示页。信息密度更高，但视觉重心更偏文本。</p>
+        <div class="mini"><strong>更信息型</strong>适合希望突出经历、技能和项目数量。</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
